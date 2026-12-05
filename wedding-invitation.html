@@ -666,6 +666,233 @@
       }
     }
 
+    /* gallery */
+    .gal {
+      position: relative;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center
+    }
+
+    .ph {
+      display: block;
+      padding: 0;
+      border: 0;
+      font: inherit;
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 8px 28px rgba(60, 50, 30, .12);
+      background: var(--cream);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .ph:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .ph img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 2.6s ease;
+    }
+
+    .in.ph img,
+    .in .ph img {
+      transform: none;
+    }
+
+    .ph:hover img {
+      transform: scale(1.04);
+      transition: transform .4s ease;
+    }
+
+    .ga {
+      width: 100%;
+      aspect-ratio: 2/3;
+    }
+
+    .ga img {
+      object-position: 50% 18%;
+    }
+
+    /* Lightbox Modal */
+    dialog.lightbox {
+      display: none;
+    }
+
+    dialog.lightbox[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: 94vw;
+      max-height: 94vh;
+      overflow: visible;
+      z-index: 10000;
+      animation: lbFadeIn .25s ease-out;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    dialog.lightbox:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(14, 12, 10, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    @keyframes lbFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .lightbox-dialog-body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 94vw;
+      max-height: 94vh;
+      padding: 16px;
+      animation: lbScaleUp .28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes lbScaleUp {
+      from {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 0 1px rgba(220, 201, 160, .35);
+      background: #15120e;
+      max-width: 92vw;
+      max-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      display: block;
+      max-width: min(92vw, 1000px);
+      max-height: min(80vh, 880px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+      transition: opacity .2s ease;
+    }
+
+    .lightbox-caption {
+      margin: 14px 0 0;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      letter-spacing: .15em;
+      color: var(--gold-soft);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top, 16px));
+      right: max(16px, env(safe-area-inset-right, 16px));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(30, 26, 22, .75);
+      border: 1px solid rgba(220, 201, 160, .45);
+      color: #faf6ee;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s ease;
+      z-index: 10002;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+    }
+
+    .lightbox-close:hover,
+    .lightbox-close:focus-visible {
+      background: var(--gold);
+      color: #fff;
+      transform: scale(1.08);
+      border-color: #fff;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(30, 26, 22, .7);
+      border: 1px solid rgba(220, 201, 160, .45);
+      color: #faf6ee;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s ease;
+      z-index: 10002;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+    }
+
+    .lightbox-nav[hidden] {
+      display: none;
+    }
+
+    .lightbox-prev {
+      left: max(16px, env(safe-area-inset-left, 16px));
+    }
+
+    .lightbox-next {
+      right: max(16px, env(safe-area-inset-right, 16px));
+    }
+
+    .lightbox-nav:hover,
+    .lightbox-nav:focus-visible {
+      background: var(--gold);
+      color: #fff;
+      transform: translateY(-50%) scale(1.08);
+      border-color: #fff;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .ph img {
+        transition: none;
+        transform: none;
+      }
+    }
+
     /* hero sequence */
     .seq {
       opacity: 0;
@@ -901,6 +1128,31 @@
     <source src="music/song.mp3" type="audio/mpeg">
   </audio>
   <main id="app"></main>
+  <!-- Lightbox Modal -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-label="Photo view">
+    <button class="lightbox-close" type="button" aria-label="Close photo view" autofocus>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    <div class="lightbox-dialog-body">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Wedding photo">
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption">Manohar Yadav &amp; Dharani</p>
+    </div>
+  </dialog>
   <footer class="foot">
     <div class="serif" id="fmono"></div>
     <div class="small" style="margin-top:8px" id="fdate"></div>
@@ -936,6 +1188,7 @@
       compliments: []
     };
     const PHOTO = "couple.png";
+    const GALLERY_PHOTOS = { a: "image.png" };
     /* ===== Render ===== */
     const orn = '<svg class="orn r" viewBox="0 0 150 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 9h55M95 9h55"/><circle cx="75" cy="9" r="4"/><circle cx="65" cy="9" r="2.5"/><circle cx="85" cy="9" r="2.5"/></svg>';
     const pin = '<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
@@ -1068,6 +1321,12 @@
   <div class="rule line-x r" style="margin-top:0"></div>
   <p class="quote r">“${W.quotes[1]}”</p>
   <div class="rule line-x r"></div>
+</div></section>
+
+<section><div class="wrap" style="max-width:560px">
+  <div class="gal">
+    <button type="button" class="ph ga r" aria-label="View photo of Manohar Yadav and Dharani"><img src="${GALLERY_PHOTOS.a}" alt="Manohar Yadav and Dharani" width="851" height="1280" loading="lazy" decoding="async"></button>
+  </div>
 </div></section>
 
 ${W.compliments && W.compliments.length ? `<section><div class="wrap">
@@ -1208,6 +1467,88 @@ ${W.compliments && W.compliments.length ? `<section><div class="wrap">
 
     updateCountdown();
     countdownInterval = setInterval(updateCountdown, 1000);
+
+    /* ===== Lightbox photo viewer ===== */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const lbPrev = document.querySelector('.lightbox-prev');
+    const lbNext = document.querySelector('.lightbox-next');
+    const galleryItems = [
+      { src: GALLERY_PHOTOS.a, caption: "Manohar Yadav & Dharani" }
+    ];
+    if (lbPrev) lbPrev.hidden = galleryItems.length <= 1;
+    if (lbNext) lbNext.hidden = galleryItems.length <= 1;
+    let currentPhotoIdx = 0;
+
+    function showPhotoAt(idx) {
+      if (idx < 0) idx = galleryItems.length - 1;
+      if (idx >= galleryItems.length) idx = 0;
+      currentPhotoIdx = idx;
+      if (lbImg) {
+        lbImg.style.opacity = '0';
+        setTimeout(() => {
+          lbImg.src = galleryItems[currentPhotoIdx].src;
+          lbImg.alt = galleryItems[currentPhotoIdx].caption;
+          lbImg.style.opacity = '1';
+        }, 120);
+      }
+      if (lbCap) {
+        lbCap.textContent = galleryItems[currentPhotoIdx].caption;
+      }
+    }
+
+    function openLightbox(src, alt) {
+      if (!lb || !lbImg) return;
+      const cleanSrc = decodeURIComponent((src || '').split('/').pop());
+      const foundIdx = galleryItems.findIndex(item => {
+        const itemClean = decodeURIComponent((item.src || '').split('/').pop());
+        return cleanSrc && itemClean && cleanSrc === itemClean;
+      });
+      currentPhotoIdx = foundIdx >= 0 ? foundIdx : 0;
+      lbImg.src = galleryItems[currentPhotoIdx].src;
+      lbImg.alt = alt || "Manohar Yadav & Dharani";
+      if (lbCap) lbCap.textContent = galleryItems[currentPhotoIdx].caption;
+      lbImg.style.opacity = '1';
+      if (!lb.open) lb.showModal();
+    }
+
+    document.getElementById('app').addEventListener('click', e => {
+      const target = e.target.closest('.ph');
+      if (target) {
+        const img = target.querySelector('img');
+        if (img) openLightbox(img.getAttribute('src') || img.src, img.alt);
+      }
+    });
+
+    document.querySelector('.lightbox-close')?.addEventListener('click', () => lb?.close());
+    lbPrev?.addEventListener('click', e => { e.stopPropagation(); showPhotoAt(currentPhotoIdx - 1); });
+    lbNext?.addEventListener('click', e => { e.stopPropagation(); showPhotoAt(currentPhotoIdx + 1); });
+
+    if (lb && !('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      lb.addEventListener('pointerdown', e => {
+        pressedOutside = !e.target.closest('button') && isOutside(e, lb);
+      });
+      lb.addEventListener('pointerup', e => {
+        if (pressedOutside && !e.target.closest('button') && isOutside(e, lb)) lb.close();
+      });
+    }
+
+    window.addEventListener('keydown', e => {
+      if (!lb || !lb.open) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showPhotoAt(currentPhotoIdx - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showPhotoAt(currentPhotoIdx + 1);
+      }
+    });
   </script>
 </body>
 
