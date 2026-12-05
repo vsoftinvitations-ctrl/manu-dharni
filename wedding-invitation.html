@@ -657,6 +657,10 @@
       .cover img {
         object-position: 50% 22%;
       }
+
+      .cover img:nth-child(2) {
+        object-position: 50% 18%;
+      }
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -1188,6 +1192,10 @@
       compliments: []
     };
     const PHOTO = "couple.png";
+    const HERO_PHOTOS = [
+      { src: PHOTO, width: 963, height: 1286 },
+      { src: "image%20copy.png", width: 1152, height: 1600 }
+    ];
     const GALLERY_PHOTOS = { a: "image.png" };
     /* ===== Render ===== */
     const orn = '<svg class="orn r" viewBox="0 0 150 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 9h55M95 9h55"/><circle cx="75" cy="9" r="4"/><circle cx="65" cy="9" r="2.5"/><circle cx="85" cy="9" r="2.5"/></svg>';
@@ -1207,7 +1215,8 @@
 
 <section id="intro">
   <div class="cover r">
-    <img class="cover-slide active" src="${PHOTO}" alt="Manohar Yadav and Dharani" width="963" height="1286" fetchpriority="high" decoding="async">
+    <img class="cover-slide active" src="${HERO_PHOTOS[0].src}" alt="Manohar Yadav and Dharani" width="${HERO_PHOTOS[0].width}" height="${HERO_PHOTOS[0].height}" fetchpriority="high" decoding="async">
+    <img class="cover-slide" src="${HERO_PHOTOS[1].src}" alt="Manohar Yadav and Dharani" width="${HERO_PHOTOS[1].width}" height="${HERO_PHOTOS[1].height}" fetchpriority="low" loading="lazy" decoding="async">
   </div>
   <div class="wrap">
     <p class="label r">Together with their families</p>
@@ -1395,6 +1404,18 @@ ${W.compliments && W.compliments.length ? `<section><div class="wrap">
           window.addEventListener('touchstart', resume, { once: true });
         });
       }
+    }
+
+    /* ===== Hero cover crossfade slideshow (3s smooth fade) ===== */
+    const coverImgs = document.querySelectorAll('.cover img');
+    let currentCoverSlide = 0;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (coverImgs.length > 1 && !prefersReducedMotion) {
+      setInterval(() => {
+        coverImgs[currentCoverSlide].classList.remove('active');
+        currentCoverSlide = (currentCoverSlide + 1) % coverImgs.length;
+        coverImgs[currentCoverSlide].classList.add('active');
+      }, 6000);
     }
 
     /* ===== Wedding Countdown Timer ===== */
